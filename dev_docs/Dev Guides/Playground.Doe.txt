@@ -1,0 +1,120 @@
+# Playground Structure with Button and Icon Tags
+
+1. General Playground Structure:
+   - The Playground should be editable by the user. Unlike static annotations, users should be able to modify content in the Playground.
+   - Each Playground gets a specific ID so that the LLM can properly edit old ones and have updated information passed in when the user edits its contents.
+   - When asking the model to regenerate content in the Playground, only the specified portion (such as a line, graph, or image position) should change, while the rest remains unchanged.
+
+2. Basic Playground Format:
+   - Content in the Playground should be organized line by line with clear line delineation using tags. Each modality follows a specific convention for how new lines are treated:
+     - **Non-code text**: A new line indicates a paragraph break.
+     - **Code**: Each new line represents a distinct line of code.
+     - **Images**: A new line can indicate a change in the image or placement of a new image.
+     - **Graphs**: A new line indicates either a new graph or an update to an existing graph’s position.
+     - **Other types of content** (e.g., tables, diagrams): A new line marks the end of a current element and the start of a new one.
+   - Format:
+     <playground type="001">
+       <1>{content}</1>
+       <2>{content}</2>
+     </playground>
+   - Each line is wrapped within numbered tags (<1>, <2>, etc.) for easy reference and editing.
+   - The type is used to indicate the Playground's ID.
+
+3. Editing Specific Lines:
+   - To edit a specific line, use the following format:
+     <playground type="001">
+       <target><1>{line of content}</1></target>
+       <edit>{new line of content}</edit>
+     </playground>
+   - Here, <target> marks the line to be edited, and <edit> provides the new content.
+
+4. Editing Fragments Within a Line:
+   - To edit part of a line (a fragment), you can use a <span> or <fragment> tag:
+     <playground type="001">
+       <1>{hello <span>my name is</span> abc}</1>
+     </playground>
+   - Then specify the change:
+     <playground type="001">
+       <target>
+         <1>{hello <span>my name is</span> abc}</1>
+       </target>
+       <edit><span>your name is</span></edit>
+     </playground>
+   - This replaces only the targeted fragment of the line.
+
+5. Editing by Position (Character or Word Based):
+   - Editing specific content by character or word position is allowed:
+     - Example (character-based):
+       <playground type="001">
+         <1>{hello my name is abc}</1>
+       </playground>
+       <playground type="001">
+         <target><1 position="6-15">my name is</1></target>
+         <edit>your name is</edit>
+       </playground>
+     - Example (word-based):
+       <playground type="001">
+         <target><1 word="2-4">my name is</1></target>
+         <edit>your name is</edit>
+       </playground>
+
+6. Insertion and Deletion of Content:
+   - To delete a line or a part of a line, use the <delete> tag:
+     <playground type="001">
+       <target><1>{line to be removed}</1></target>
+       <delete></delete>
+     </playground>
+   - To insert new content, use the <insert> tag, optionally specifying the position:
+     <playground type="001">
+       <insert position="3">{newly inserted content}</insert>
+     </playground>
+
+7. Multi-part Edits in a Single Line:
+   - You can perform multiple edits within the same line by targeting different fragments:
+     <playground type="001">
+       <target><1><span>my name is</span></1></target>
+       <edit><span>your name is</span></edit>
+
+       <target><1><span>abc</span></1></target>
+       <edit><span>xyz</span></edit>
+     </playground>
+
+8. Editing Blocks of Content:
+   - You can edit an entire block of content by grouping lines together using <block>:
+     <playground type="001">
+       <block id="1">
+         {First line in block}
+         {Second line in block}
+       </block>
+     </playground>
+   - To modify the block:
+     <playground type="001">
+       <target><block id="1">{First line in block}{Second line in block}</block></target>
+       <edit>{New content for the block}</edit>
+     </playground>
+
+9. Button for Opening the Playground:
+   - A button is provided to open the Playground. The button can have different icons depending on the type of content to be created or edited and the Playground ID of the playground the buttons opens to corresponds to the pg-id:
+     <button type="open" icon="text" pg-id="001">
+       <title>Titular Content in Button, Max 3 Words</title>
+     </button>
+
+   - Available icons for buttons:
+     - **code**: Used for opening code editors.
+     - **mixed media**: For mixed media content like images and videos.
+     - **chart**: For charts and graphs.
+     - **writing**: For text-based content like articles or notes.
+     - **apps**: For applications or interactive content.
+     - **files**: For managing files or file uploads.
+     - **text**: For general text editing.
+     
+   - Example usage with icons:
+     <button type="open" icon="code" pg-id="001">
+       <title>Open Code Editor</title>
+     </button>
+
+     <button type="open" icon="chart" pg-id="002">
+       <title>Open Chart Editor</title>
+     </button>
+   
+   - "open" and "closed" indicate whether the Playground that the button opens to is visible or not

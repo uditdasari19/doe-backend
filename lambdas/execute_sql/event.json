@@ -1,0 +1,10 @@
+{
+    "sql": {
+        "commands": [
+            "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);",
+            "INSERT INTO users (name) VALUES ('Alice');",
+            "INSERT INTO users (name) VALUES ('Bob');",
+            "SELECT * FROM users;"
+        ]
+    }
+}

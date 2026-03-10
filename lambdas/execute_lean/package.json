@@ -1,0 +1,42 @@
+{
+  "name": "leanweb",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "bin": {
+    "lean-executor": "executors/execute_lean.js"
+  },
+  "scripts": {
+    "start": "cd executors && NODE_ENV=development nodemon ./execute_lean.js",
+    "build": "executors/build.sh",
+    "production": "npm install && npm run build && pm2 delete lean-executor || true && pm2 start executors/execute_lean.js --name lean-executor && pm2 logs lean-executor",
+    "test": "node executors/test_client.js",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.731.1",
+    "@mui/material": "^5.16.4",
+    "@types/file-saver": "^2.0.7",
+    "@types/lz-string": "^1.5.0",
+    "@uiw/react-codemirror": "^4.23.0",
+    "concurrently": "^8.2.2",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.5.0",
+    "fastify": "^4.24.0",
+    "file-saver": "^2.0.5",
+    "ip-anonymize": "^0.1.0",
+    "lz-string": "^1.5.0",
+    "memfs": "^4.11.1",
+    "nocache": "^4.0.0",
+    "node": "^22.6.0",
+    "node-fetch": "^3.3.2",
+    "nodemon": "^3.1.4",
+    "uuid": "^11.0.5"
+  },
+  "devDependencies": {
+    "pm2": "^5.4.3",
+    "@typescript-eslint/eslint-plugin": "^8.0.1",
+    "@typescript-eslint/parser": "^8.0.1",
+    "typescript": "^5.5.4"
+  }
+}

@@ -1,0 +1,4 @@
+{
+    "language": "c",
+    "code": "# Filename: main.c\n#include <stdio.h>\n#include \"square.h\"\n\nint main() {\n    int number = 100;\n    int result = calculate_square(number);\n    printf(\"Square of %d is %d\\n\", number, result);\n    return 0;\n}\n\n# --- END OF FILE ---\n\n# Filename: square.c\n#include \"square.h\"\n\nint calculate_square(int num) {\n    return num * num;\n}\n\n# --- END OF FILE ---\n\n# Filename: square.h\n#ifndef SQUARE_H\n#define SQUARE_H\n\nint calculate_square(int num);\n\n#endif\n\n# --- END OF FILE ---"
+}

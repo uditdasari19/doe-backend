@@ -1,0 +1,3 @@
+{
+  "code": "# Filename: Main.lean\nimport Init.Data.Nat.Basic\n\n/-\n  Theorem: Symmetry of Equality for Natural Numbers\n  For all natural numbers a and b, if a = b, then b = a.\n-/\ntheorem eq_symm_nat : ∀ (a b : ℕ), a = b → b = a := by\n    -- Introduce arbitrary natural numbers a and b, and assume a = b\n    intros a b h\n    -- Apply the symmetry property of equality to transform a = b into b = a\n    exact Eq.symm h\n\ndef main : IO Unit := do\n    IO.println \"Equality symmetry theorem has been defined.\"\n# --- END OF FILE ---"
+}

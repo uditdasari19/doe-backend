@@ -1,0 +1,3 @@
+{
+    "code": "graph TD;\n    A-->B;\n    A-->C;\n    B-->D;\n    C-->D;"
+}

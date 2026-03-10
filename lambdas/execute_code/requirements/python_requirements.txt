@@ -1,0 +1,50 @@
+# Scientific Computing and Data Science Libraries
+numpy
+numpy-stl
+pandas
+scipy
+matplotlib
+seaborn
+sympy
+scikit-learn
+xgboost
+tensorflow
+torch
+kaggle
+keras
+neuraloperator
+
+# Visualization Libraries
+plotly
+bokeh
+dash
+pygal
+# open3d
+pyntcloud
+
+# Graph Libraries
+networkx
+
+# Image Processing Libraries
+Pillow
+opencv-python
+imageio
+trimesh
+# Natural Language Processing Libraries
+spacy
+nltk
+transformers
+
+# Game and Simulation Libraries
+chess
+pygame
+
+# Others
+wolframalpha
+pycairo
+
+# Theorem Provers and Constraint Solvers
+z3
+
+requests
+

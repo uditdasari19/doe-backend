@@ -1,0 +1,130 @@
+name: Deploy Computer Use
+on:
+    push:
+      branches:
+        - main
+      paths:
+        - 'lambdas/chat_websocket/tools/browser_interaction/**'
+env:
+  SERVER_USERNAME: "ubuntu"
+  SERVER_HOST: "100.26.48.63"
+  SERVER_SSH_KEY: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
+  DESTINATION_PATH: /home/ubuntu/ec2_browser_use_server.zip
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+    
+    - name: Zip the ec2_browser_use_server directory
+      run: |
+        cd lambdas/chat_websocket/tools/browser_interaction
+        zip -r ec2_browser_use_server.zip ec2_browser_use_server
+    
+    - name: Copy zip to EC2
+      run: |
+        echo "$SERVER_SSH_KEY" > ssh_key.pem
+        chmod 400 ssh_key.pem
+        scp -i ssh_key.pem -o StrictHostKeyChecking=no lambdas/chat_websocket/tools/browser_interaction/ec2_browser_use_server.zip $SERVER_USERNAME@$SERVER_HOST:$DESTINATION_PATH
+    
+    - name: Deploy Application
+      run: |
+        ssh -i ssh_key.pem -o StrictHostKeyChecking=no $SERVER_USERNAME@$SERVER_HOST << 'EOF'
+        cd /home/ubuntu
+        
+        # Install required packages if not present
+        echo "Installing required packages..."
+        sudo apt-get update
+        sudo apt-get install -y unzip python3-venv python3-pip tmux
+        
+        # Remove old files and venv if they exist
+        echo "Cleaning up old files..."
+        if [ -d "ec2_browser_use_server" ]; then
+          rm -rf ec2_browser_use_server
+        fi
+        if [ -d "venv" ]; then
+          rm -rf venv
+        fi
+        
+        # Unzip the application
+        echo "Extracting application files..."
+        unzip -o ec2_browser_use_server.zip
+        
+        # Verify the directory structure
+        echo "Directory contents after extraction:"
+        ls -la
+        
+        # The zip might contain a subdirectory or files directly
+        # Check if ec2_browser_use_server exists, if not create it and move files there
+        if [ ! -d "ec2_browser_use_server" ]; then
+          echo "Creating application directory..."
+          mkdir -p ec2_browser_use_server
+          # Move relevant files if needed (assuming Python files)
+          mv *.py ec2_browser_use_server/ 2>/dev/null || true
+          # For safety, also move any potential subdirectories except venv
+          find . -maxdepth 1 -type d ! -name "." ! -name ".." ! -name "venv" ! -name "ec2_browser_use_server" -exec mv {} ec2_browser_use_server/ \;
+        fi
+        
+        # Move to application directory
+        cd ec2_browser_use_server
+        
+        # Create virtual environment
+        echo "Creating new virtual environment..."
+        python3 -m venv venv
+        
+        # Activate virtual environment
+        echo "Activating virtual environment..."
+        source venv/bin/activate
+        
+        # Ensure pip is updated
+        pip install --upgrade pip
+        
+        # Check if requirements.txt exists
+        if [ -f "requirements.txt" ]; then
+          echo "Installing dependencies from requirements.txt..."
+          pip install -r requirements.txt
+        else
+          echo "WARNING: requirements.txt not found, looking for it in subdirectories..."
+          # Try to find requirements.txt in subdirectories
+          REQUIREMENTS_PATH=$(find . -name "requirements.txt" -type f | head -n 1)
+          if [ -n "$REQUIREMENTS_PATH" ]; then
+            echo "Found requirements.txt at $REQUIREMENTS_PATH"
+            pip install -r "$REQUIREMENTS_PATH"
+          else
+            echo "ERROR: No requirements.txt found. Installing minimal requirements..."
+            # Install minimal dependencies that might be needed
+            pip install flask requests
+          fi
+        fi
+        
+        # Kill all existing tmux sessions
+        echo "Closing all existing tmux sessions..."
+        tmux ls &>/dev/null && tmux kill-server || echo "No tmux sessions running"
+        
+        # Find the app directory or main Python file
+        echo "Locating application entry point..."
+        if [ -d "app" ]; then
+          cd app
+          MAIN_FILE="main.py"
+        else
+          # Try to find main.py in current directory or subdirectories
+          MAIN_FILE=$(find . -name "main.py" -type f | head -n 1)
+          if [ -z "$MAIN_FILE" ]; then
+            # If main.py not found, look for any Python file that might be the entry point
+            MAIN_FILE=$(find . -name "*.py" -type f | head -n 1)
+          fi
+          # Get just the filename, not the path
+          MAIN_FILE=$(basename "$MAIN_FILE")
+        fi
+        
+        # Start new tmux session with the server - simplified command
+        echo "Starting new tmux session with $MAIN_FILE..."
+        tmux new-session -d -s server "python3 $MAIN_FILE > /tmp/app.log 2>&1"
+        
+        echo "Checking if server is running..."
+        sleep 2
+        tmux ls
+        
+        echo "Deployment completed successfully"
+        EOF

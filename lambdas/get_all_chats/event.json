@@ -1,0 +1,51 @@
+{
+  "body-json": {},
+  "params": {
+    "path": {},
+    "querystring": {},
+    "header": {
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate, br",
+      "card_id": "asdf",
+      "CloudFront-Forwarded-Proto": "https",
+      "CloudFront-Is-Desktop-Viewer": "true",
+      "CloudFront-Is-Mobile-Viewer": "false",
+      "CloudFront-Is-SmartTV-Viewer": "false",
+      "CloudFront-Is-Tablet-Viewer": "false",
+      "CloudFront-Viewer-ASN": "36384",
+      "CloudFront-Viewer-Country": "IN",
+      "Host": "jr43e713vj.execute-api.us-east-1.amazonaws.com",
+      "Postman-Token": "627cb69e-fa3a-4dfe-a6f2-386ac49b8395",
+      "session_id": "jordansession",
+      "User-Agent": "PostmanRuntime/7.40.0",
+      "user_id": "jordan",
+      "Via": "1.1 68589ba2b1a9a54786dcb97934f8038c.cloudfront.net (CloudFront)",
+      "X-Amz-Cf-Id": "yF9BqydZGgJk_fVnZHku0p4LvVBuan1r1tbs4dBVchb-mVG8DmJ13w==",
+      "X-Amzn-Trace-Id": "Root=1-66a666c0-216489f85a5e918f7e96a931",
+      "X-Forwarded-For": "104.133.187.105, 130.176.9.169",
+      "X-Forwarded-Port": "443",
+      "X-Forwarded-Proto": "https"
+    }
+  },
+  "stage-variables": {},
+  "context": {
+    "account-id": "",
+    "api-id": "jr43e713vj",
+    "api-key": "",
+    "authorizer-principal-id": "",
+    "caller": "",
+    "cognito-authentication-provider": "",
+    "cognito-authentication-type": "",
+    "cognito-identity-id": "",
+    "cognito-identity-pool-id": "",
+    "http-method": "GET",
+    "stage": "QA",
+    "source-ip": "104.133.187.105",
+    "user": "",
+    "user-agent": "PostmanRuntime/7.40.0",
+    "user-arn": "",
+    "request-id": "36399628-f30c-4c26-9e4e-acf550e0432d",
+    "resource-id": "nslzc6",
+    "resource-path": "/chats"
+  }
+}

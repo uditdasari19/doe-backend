@@ -1,0 +1,27 @@
+{
+  "version": "2.0",
+  "routeKey": "GET /",
+  "rawQueryString": "code=gitlab_temporary_code&state=user123",
+  "headers": {
+    "accept": "*/*",
+    "host": "your-lambda-url.lambda-url.us-east-1.on.aws",
+    "user-agent": "Mozilla/5.0"
+  },
+  "requestContext": {
+    "accountId": "anonymous",
+    "apiId": "your-api-id",
+    "http": {
+      "method": "GET",
+      "path": "/",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "192.0.2.1",
+      "userAgent": "Mozilla/5.0"
+    },
+    "requestId": "id",
+    "routeKey": "GET /",
+    "stage": "$default",
+    "time": "12/Dec/2023:12:00:00 +0000",
+    "timeEpoch": 1702382400000
+  },
+  "isBase64Encoded": false
+}

@@ -1,0 +1,3 @@
+{
+    "code": "# Filename: main.v\n\nTheorem Th1: 1 = 1.\nProof.\n  Okay.\nQed.\n# --- END OF FILE ---"
+}

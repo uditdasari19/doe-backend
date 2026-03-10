@@ -1,0 +1,23 @@
+{
+    "report1": {
+        "depth_score": 9,
+        "depth_reasoning": "The report demonstrates exceptional depth in exploring key concepts, with detailed explanations of the habitable zone physics, stellar classifications, and atmospheric analysis techniques. It thoroughly explains complex ideas like spectroscopy and provides meaningful technical details about telescope capabilities and observation methods.",
+        "detail_score": 9,
+        "detail_reasoning": "Provides highly specific information with concrete examples throughout, including detailed breakdowns of different star types, comprehensive coverage of the TRAPPIST-1 system, and specific capabilities of various space telescopes. Claims are well-supported with technical details and scientific context.",
+        "breadth_score": 9,
+        "breadth_reasoning": "Covers an impressive range of related topics, from basic planetary science to advanced spectroscopy, including connections to astrobiology, planetary formation, and even potential forms of non-Earth-like life. Multiple perspectives are considered across different scientific disciplines.",
+        "total_score": 27,
+        "overall_assessment": "An exceptionally comprehensive and technically sophisticated report that maintains both depth and accessibility while covering a wide range of relevant topics."
+    },
+    "report2": {
+        "depth_score": 7,
+        "depth_reasoning": "Shows good understanding of core concepts but doesn't delve as deeply into the technical aspects. While it covers important topics like the habitable zone and atmospheric analysis, it lacks the same level of detailed scientific explanation found in Report 1.", 
+        "detail_score": 8, 
+        "detail_reasoning": "Provides good specific examples and case studies, particularly in describing individual exoplanet discoveries. Includes recent findings and specific measurements, though some technical details are less comprehensive than Report 1.", 
+        "breadth_score": 7, 
+        "breadth_reasoning": "Covers major aspects of exoplanet research and includes interesting perspectives on alternative forms of habitability, but doesn't explore as many interconnected fields or theoretical concepts as Report 1.",
+        "total_score": 22,
+        "overall_assessment": "A solid report with good coverage of recent discoveries and specific examples, but lacking some of the technical depth and theoretical breadth of Report 1."
+    },
+    "comparison_summary": "While both reports effectively cover the topic of habitable zone exoplanets, Report 1 stands out for its superior technical depth, more comprehensive theoretical framework, and broader interdisciplinary connections. Report 1 provides more detailed explanations of scientific concepts and methods, while Report 2 focuses more on recent discoveries and specific examples. Report 2 is more accessible and news-oriented, while Report 1 offers a more academic and comprehensive treatment of the subject. Report 2's strength lies in its clear presentation of current findings, while Report 1 excels in providing deeper scientific context and theoretical understanding."
+}

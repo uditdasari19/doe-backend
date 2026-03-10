@@ -1,0 +1,6 @@
+package-lock.json
+lean-toolchain
+lake-manifest.json
+MathlibLatest.lean
+# Ignore .env files
+**/*.env

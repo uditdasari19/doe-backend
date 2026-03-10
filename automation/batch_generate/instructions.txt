@@ -1,0 +1,7 @@
+1. Create a new chat for user_id jordan (session_id = jordansession) using https://docs.google.com/document/d/1HPGbvv1nGTeWm7q8tVxxiZYbIXvsjlODvwvUQdAjgjA/edit#bookmark=id.ua77dhwxq2yt endpoint.
+2. Start a connection with this new chat_id from Postman using https://us-east-1.console.aws.amazon.com/apigateway/main/apis/hovocj1eqg/routes?api=hovocj1eqg&experience=rest&region=us-east-1 endpoint.
+3. Obtain the new connectionId of this connection from the WebSocketConnections table by filtering on the above created chat_id (there should only be one connection for this chat id) - https://us-east-1.console.aws.amazon.com/dynamodbv2/home?region=us-east-1#item-explorer?table=WebSocketConnections.
+4. Update the connectionId in doe-backend/batch_generate/batch_generate_responses.py event object (line 25).
+5. Now execute the batch_generate_responses script using python3.
+6. This script picks up questions from batch_generate_responses/input.txt (one question from each line).
+7. The generated responses are attached to the batch_generate_responses/output.txt along with the questions.

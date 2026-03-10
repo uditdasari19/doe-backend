@@ -1,0 +1,10 @@
+{
+  "version": "2.0",
+  "routeKey": "$default",
+  "rawPath": "/favicon.ico",
+  "rawQueryString": "",
+  "headers": {
+      "sec-fetch-mode": "no-cors",
+      "referer": "https://k5yvb7auw3smvgjeksvud5it3a0aasfj.lambda-url.us-east-1.on.aws/?code=7d7e1b82-e7b1-4d7c-9f2a-3b5e9c8d4a6f&state=jordan"
+  }
+}

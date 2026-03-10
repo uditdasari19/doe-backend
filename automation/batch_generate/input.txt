@@ -1,0 +1,12 @@
+What are some new multiplayer games that I can play with my friends?
+Can you suggest some colleges you think would be a good fit for me?
+Inspire me
+Suggest a summer project that aligns with my interests and find me a step-by-step guide online.
+Create a skeleton of a resume for me based on my activities.
+What are some other organisations at school that might be a good fit for me to join?
+We don't have an AI club, can you write a letter to the college admin for starting an AI club?
+Hey, I'm working on a new game development project and could use some help with integrating a physics engine. Can you find a guide or code snippet on how to add realistic physics to a game using Unity or Unreal Engine?
+ I want to improve my soccer skills and make the varsity team. Can you find some detailed training drills or workout routines that are recommended for high school soccer players?
+ Hi! I've been working on my fitness lately. Can you tell me what my current step count is?
+ Help me plan a date that would involve doing things near me that I would find interesting.
+ How can I shape my activities and interests right now into a competitive college admissions package to get into a good school?

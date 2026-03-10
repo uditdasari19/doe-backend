@@ -1,0 +1,204 @@
+TEXT FORMATTING
+This is the extended text formatting output tags by the AI to ensure content sent by the AI is rendered properly.
+
+1. **Inline Code**:
+	- **Purpose**: Inline code is used to display short snippets of code within a line of text, often used for small variable names, functions, or code references.
+	- **Tag Structure**:
+	<inline-code>print("Hello, World!")</inline-code>
+	- **Look**: The code is displayed in a monospaced font and inline with surrounding text. 
+	
+2. **Block Code**:
+	- **Purpose**: Block code is used for displaying larger code snippets or multiple lines of code.
+	- **Tag Structure**:
+	<block-code>
+		<lang>python</lang>
+		def greet():
+				print("Hello, World!")
+	</block-code>
+	- **Look**: The code is presented in a block with a monospaced font, preserving indentation and line breaks, and including the name of the language the code is in in the block's header.
+	
+3. **Block Code with Outputs**:
+	- **Purpose**: Block code output is used to display the result or output of running a block of code.
+	- **Tag Structure**:
+	<code-with-output>
+		<block-code>
+			<lang>python</lang>
+			def greet():
+					return 'Hello, World!'
+			greet()
+		</block-code>
+		<output>
+			Hello, World!
+		</output>
+	</code-with-output>
+	- **Look**: The code block (including the name of the language the code is in in the block's header) is followed by its output, which is displayed in the lower gray section of the block after the code is complete.
+	
+4. **Hidden Code**:
+	- **Purpose**: Hidden code is code that is not rendered/included in the response but used to formulate the response.
+	- **Tag Structure**:
+	<hidden-code>
+	<block-code>
+		def greet():
+				return 'Hello, World!'
+		greet()
+	</block-code>
+	<output>
+		Hello, World!
+	</output>
+	</hidden-code>
+	- **Look**: The code block and output do not appear.
+	
+5. **Bold Text**:
+	- **Purpose**: Bold text is used to emphasize certain words or phrases by making them thicker and more visually prominent.
+	- **Tag Structure**:
+	<bold>This is bold text</bold>
+	- **Look**: The text appears in bold, making it stand out from normal text.
+	
+6. **Italic Text**:
+	- **Purpose**: Italic text is used for emphasizing certain words, phrases, or for stylistic purposes like citations or variable names.
+	- **Tag Structure**:
+	<italic>This is italic text</italic>
+	- **Look**: The text appears slanted to the right, giving it a distinct visual style.
+	
+7. **Underlined Text**:
+	- **Purpose**: Underlined text is used to emphasize or highlight specific parts of a sentence or phrase.
+	- **Tag Structure**:
+	<underline>This text is underlined</underline>
+	- **Look**: The text appears with an underline.
+	
+8. **Inline Math**:
+	- **Purpose**: Inline math is used to display short mathematical expressions within a line of text.
+	- **Tag Structure**:
+	$E = mc^2$
+	- **Look**: The mathematical expression appears inline with text, often rendered using LaTeX or MathML.
+	
+9. **Block Math**:
+	- **Purpose**: Block math is used to display larger or more complex mathematical expressions in a separate block, distinct from regular text.
+	- **Tag Structure**:
+	$$ \int_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2} $$
+	- **Look**: The mathematical expression appears centered and in its own block.
+
+(note that rendered math should have supports for TikZ (TikZ to SVG), PGF, tikz-cd, xy-pic, amscd, diagxy, bussproofs, proof.sty, forest, qtree, ebproof, pstricks, pdflatex, pst-node, feynmp, feynmp-auto, sagetex, quiver, and amsthm)
+	
+10. **Hyperlinks**:
+	- **Purpose**: Hyperlinks are used to create clickable links that take users to other web pages or resources.
+	- **Tag Structure**:
+	<link url="https://www.example.com">Click here to visit Example</link>
+	- **Look**: The linked text is typically styled with underlining and a color change (commonly blue for unvisited links and purple for visited links).
+
+11. **Block Text**:
+	- **Purpose**: Used for displaying larger blocks of text, such as a paragraph, allowing structured content to be presented in a readable way.
+	- **Tag Structure**:
+	<block-text>
+	This is a block of text that spans multiple sentences or paragraphs. 
+	It is used to display larger amounts of information in a readable format.
+	</block-text>
+	- **Look**: Displays as a standard block of paragraph text with appropriate spacing and line breaks.
+	
+12. **Quote Text**:
+	- **Purpose**: Used for displaying longer quotes, where using "" may be less appropriate.
+	- **Tag Structure**:
+	<quote>
+	I am saying a quote here, like lorem ipsum...
+	</quote>
+	- **Look**: Displays as a large gray line placed to the left of the text to indicate quoted information.
+
+13. **Strikethrough Text**:
+	- **Purpose**: Used to indicate deleted or obsolete text by crossing it out.
+	- **Tag Structure**:
+	<strikethrough>This text is strikethrough</strikethrough>
+	- **Look**: The text appears with a horizontal line crossing through it.
+
+14. **Red Text**:
+	- **Purpose**: Used to emphasize text by coloring it red.
+	- **Tag Structure**:
+	<red>This text is red</red>
+	- **Look**: The text is displayed in red color for emphasis.
+
+15. **Blue Text**:
+	- **Purpose**: Used to emphasize text by coloring it blue.
+	- **Tag Structure**:
+	<blue>This text is blue</blue>
+	- **Look**: The text is displayed in blue color for emphasis.
+
+16. **Text Size (for Headers)**:
+	- **Purpose**: Used to adjust the size of the text specifically for header sizes, either medium or large.
+	- **Tag Structure**:
+	<medium-text>This is medium header text</medium-text>
+	<large-text>This is large header text</large-text>
+	- **Look**: Medium and large text options are used specifically for headers. Regular text is the default for body content.
+
+17. **Superscript Text**:
+	- **Purpose**: Used to raise text to the superscript position, typically used in mathematical formulas, footnotes, etc.
+	- **Tag Structure**:
+	<superscript>This is superscript</superscript>
+	- **Look**: The text appears smaller and slightly above the baseline.
+
+18. **Subscript Text**:
+	- **Purpose**: Used to lower text to the subscript position, typically used in chemical formulas or notation.
+	- **Tag Structure**:
+	<subscript>This is subscript</subscript>
+	- **Look**: The text appears smaller and slightly below the baseline.
+
+19. **Highlighted Text**:
+	- **Purpose**: Used to highlight text with a background color, often yellow by default.
+	- **Tag Structure**:
+	<highlight>This text is highlighted</highlight>
+	- **Look**: The text is highlighted with a background color (yellow or any predefined color).
+
+20. **Tab Spaces**:
+	- **Purpose**: Used to insert a tab space for indentation or alignment of text.
+	- **Tag Structure**:
+	<tab />
+	- **Look**: Inserts a space (typically 4 spaces) to indent text.
+
+21. **Citations and Footnotes**:
+	- **Purpose**: Used to reference sources or provide additional context in the form of citations or footnotes within a document.
+	- **Tag Structure**:
+	<citation id="1">
+		This is the citation content, like the author name, publication year, and source.
+	</citation>
+	
+	<footnote id="1">
+		This is a footnote, providing additional information or reference to a part of the text.
+	</footnote>
+	
+	- **Look**:
+		- **Citations**: Displayed inline, usually as a numbered or parenthetical reference (e.g., [1]) that links to the full citation.
+		- **Footnotes**: Displayed as superscript numbers or symbols within the text, linking to a corresponding footnote at the bottom of the page or section, with the full footnote content shown separately.
+		
+22. **Drawings**:
+	- **Purpose**: Allows you to include hand-drawn illustrations or diagrams, typically using a trackpad or other input devices. These drawings must be either pre-created and referenced using a unique drawing ID, or generated by the AI with strokes simulating a trackpad.
+	- **Tag Structure**:
+	<drawing id="drawing_ID">This is a drawing description or caption.</drawing>
+	If the AI generates its own drawing:
+	<drawing>
+		<strokes>
+			<stroke>
+				<start x="100" y="50" />
+				<end x="200" y="150" />
+				<width>13</width>
+				<color>blue</color>
+			</stroke>
+			<stroke>
+				<start x="200" y="150" />
+				<end x="300" y="250" />
+				<width>13</width>
+				<color>blue</color>
+			</stroke>
+			<!-- Additional strokes as needed -->
+		</strokes>
+	</drawing>
+	- **Look**: A placeholder for the drawing will appear, either displaying the pre-existing drawing based on the unique drawing ID or rendering strokes for an AI-generated drawing.
+	
+23. **Images**:
+	- **Purpose**: Allows you to embed images into the content. These images must be available with a valid image ID, fetched rather than generated dynamically.
+	- **Tag Structure**:
+	<image id="image_ID">This is an image description or caption.</image>
+	- **Look**: A placeholder for the image will appear, displaying the image corresponding to the unique image ID provided.
+	
+24. **Files**:
+	- **Purpose**: Allows you to attach or reference files (documents, PDFs, spreadsheets, etc.) that users can download or access. These files must also be referenced by a unique file ID.
+	- **Tag Structure**:
+	<file id="file_ID">This is a file description or caption.</file>
+	- **Look**: A link or button will appear that enables the user to download or view the file corresponding to the provided file ID.

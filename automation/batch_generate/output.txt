@@ -1,0 +1,72 @@
+Query 1:
+What are some new multiplayer games that I can play with my friends?
+Response:
+{"statusCode": 200, "body": "\"Hey Jordan! I've got some awesome new multiplayer games you might enjoy with your friends. Baldur's Gate 3 is an epic RPG where you can team up with three buddies for a D&D-style adventure. If you're into something more quirky, Palworld is like Pok\\u00e9mon but with a survival twist \\u2013 you capture creatures and battle alongside them. For a bit of horror fun, Lethal Company lets you and your friends work together as contractors exploring creepy abandoned moons. And if you want something lighter, Party Animals is a hilarious physics-based game where you play as cute animals in competitive mini-games. These games offer different experiences, so you can pick based on what you and your friends are in the mood for. Let me know if you want more details on any of these!\\n\\nLinks:\\nBaldur's Gate 3: https://baldursgate3.game/\\nPalworld: https://www.pocketpair.jp/palworld\\nLethal Company: https://store.steampowered.com/app/1966720/Lethal_Company/\\nParty Animals: https://www.partyanimalsgame.com/\""}
+
+--------------------------------------------------
+Query 2:
+Can you suggest some colleges you think would be a good fit for me?
+Response:
+{"statusCode": 200, "body": "\"I think you'd love MIT, Stanford, or Carnegie Mellon. They're all fantastic for Computer Science and have great opportunities for coding and game design. USC's game design program is top-notch too. Michigan and Berkeley offer a nice blend of academics and campus life. And don't overlook Georgia Tech - their CS program is stellar. These schools also have active debate and soccer scenes, which seems right up your alley. Remember, there's no perfect fit, so explore what each offers and see what clicks with you. Good luck with your college search!\\n\\nLinks:\\nMIT: https://www.mit.edu/\\nStanford: https://www.stanford.edu/\\nCarnegie Mellon: https://www.cmu.edu/\\nUSC: https://www.usc.edu/\\nUniversity of Michigan: https://umich.edu/\\nUC Berkeley: https://www.berkeley.edu/\\nGeorgia Tech: https://www.gatech.edu/\""}
+
+--------------------------------------------------
+Query 3:
+Inspire me
+Response:
+{"statusCode": 200, "body": "\"Hey, I've got some cool ideas to inspire you! Check out Tanmay Bakshi, who started coding at 5 and became an AI expert by 12. Or Nick D'Aloisio, who sold his app to Yahoo for millions at 17. These young innovators show what's possible with passion and hard work. For hands-on inspiration, try joining a game jam on itch.io. It's a fun way to challenge yourself and create something awesome in a short time. And don't forget to keep an eye out for the Congressional App Challenge - it's a great opportunity to showcase your skills. Remember, every cool project starts with a simple idea and the courage to try. So why not start brainstorming your next game or app idea today? You've got this!\\n\\nLinks:\\nTanmay Bakshi: https://www.tanmaybakshi.com/\\nNick D'Aloisio: https://www.linkedin.com/in/nick-d-aloisio-65b0ab89/\\nitch.io Game Jams: https://itch.io/jams\\nCongressional App Challenge: https://www.congressionalappchallenge.us/\""}
+
+--------------------------------------------------
+Query 4:
+Suggest a summer project that aligns with my interests and find me a step-by-step guide online.
+Response:
+{"statusCode": 200, "body": "\"Hey Jordan! I think you'd enjoy creating an educational game using Unity this summer. It's a cool project that fits your interests in coding and game development. Here's a quick guide to get you started: First, plan out your game idea and educational goals. Then, dive into Unity basics - their website has great tutorials for beginners. Set up your project, design game elements, and start coding the core gameplay. Don't forget to add in the educational content and make it fun! Polish it up with some cool graphics and sounds, then test it out. You might even be able to share it with your school when you're done! If you need more detailed steps or resources, check out Unity's official learning platform or some YouTube channels like Brackeys. Have fun with it!\\n\\nLinks:\\nUnity: https://unity.com/\\nUnity Learn: https://learn.unity.com/\\nBrackeys YouTube Channel: https://www.youtube.com/user/Brackeys\""}
+
+--------------------------------------------------
+Query 5:
+Create a skeleton of a resume for me based on my activities.
+Response:
+{"statusCode": 200, "body": "\"Great news! I've put together a skeleton resume for you based on your activities. It highlights your coding skills, involvement in the coding club, participation in soccer and debate teams, and your passion for game development. I've also included your technical skills with various platforms and your interests in digital art and content creation. The resume is structured to showcase your strengths and align with your future goals in software development and game design. Here's the full skeleton resume for you to review and customize:\\n\\nJORDAN LEE\\nSeattle, WA | [Phone Number] | [Professional Email Address]\\n\\nOBJECTIVE\\nTech-savvy high school student aiming to develop skills in software development and game design.\\n\\nEDUCATION\\nRoosevelt High School, Seattle, WA\\nExpected Graduation: [Year]\\nRelevant Coursework: Computer Science, Math, History\\n\\nSKILLS\\n- Programming Languages: [List specific languages]\\n- Game Development: Basic Unity knowledge\\n- Time Management\\n- Teamwork and Collaboration\\n- Problem-solving\\n- Public Speaking\\n\\nEXTRACURRICULAR ACTIVITIES\\nCoding Club Member\\n- Collaborate on coding projects\\n- Developing a small game with club members\\n\\nSoccer Team Member\\n- Demonstrate teamwork and physical fitness\\n\\nDebate Team Member\\n- Enhance public speaking and argumentation skills\\n\\nPROJECTS\\nGame Development Project (In Progress)\\n- Collaborating to create a small game\\n- Using [specific tools or languages]\\n\\nTECHNICAL SKILLS\\n- Proficient with gaming laptops, smartphones, and tablets\\n- Experienced with Discord, YouTube, Spotify, and Instagram\\n\\nADDITIONAL SKILLS & INTERESTS\\n- Digital Art: Creating fan art and original pieces\\n- Active in online coding forums and gaming communities\\n- Content creation on TikTok and Instagram\\n\\nLANGUAGES\\n- English (Native)\\n- [Any additional languages]\\n\\nREFERENCES\\nAvailable upon request\\n\\nFeel free to add more specific details or achievements as you see fit. This skeleton gives you a solid starting point to showcase your skills and experiences to potential colleges or internship opportunities. Good luck with your future endeavors!\""}
+
+--------------------------------------------------
+Query 6:
+What are some other organisations at school that might be a good fit for me to join?
+Response:
+{"statusCode": 200, "body": "\"Based on what you've shared, I think you'd enjoy joining the Computer Science Club at Roosevelt. It's a great place to work on coding projects and meet like-minded tech enthusiasts. The Debate Team could also be a good fit, given your interest in public speaking. For your love of soccer, consider trying out for the school team if you haven't already. If you're into creative tech stuff, look into starting a Game Development Club if there isn't one already. It could be a cool way to blend your coding skills with your passion for games. And don't forget to check out any robotics or STEM clubs \\u2013 they often have cool projects that might interest you. Just swing by the student activities office or check out the school's website to get the full scoop on what's available. You've got a lot of great options to explore!\\n\\nLinks:\\nRoosevelt High School: https://roosevelths.seattleschools.org/\\nNational High School Debate League: https://www.nhsdlc.cn/\\nCoderDojo: https://coderdojo.com/\""}
+
+--------------------------------------------------
+Query 7:
+We don't have an AI club, can you write a letter to the college admin for starting an AI club?
+Response:
+{"statusCode": 200, "body": "\"Great news! I've drafted a letter for you to send to your school administration about starting an AI club. The letter introduces you, explains your passion for AI, and outlines the benefits of having an AI club at your school. It also suggests some activities the club could do and what you'd need to get started. I've made sure to highlight your experience with coding and game development, as well as your involvement in other school activities. The letter is ready for you to review and personalize further if you'd like. Just remember to add the administrator's name and your contact details before sending it off. Good luck with starting your AI club!\""}
+
+--------------------------------------------------
+Query 8:
+Hey, I'm working on a new game development project and could use some help with integrating a physics engine. Can you find a guide or code snippet on how to add realistic physics to a game using Unity or Unreal Engine?
+Response:
+{"statusCode": 200, "body": "\"Great! I've got a step-by-step guide for adding realistic physics to your game using Unity. It covers everything from setting up your project to adding forces and interactions. You'll learn about Rigidbodies, Colliders, and how to use C# scripts to control physics behavior. The guide also includes a sample code snippet to get you started with applying forces to objects. Don't forget to experiment with different settings and values to achieve the physics effects you want. If you need more in-depth information, check out Unity's official documentation and tutorials. Have fun bringing your game to life with realistic physics!\""}
+
+--------------------------------------------------
+Query 9:
+I want to improve my soccer skills and make the varsity team. Can you find some detailed training drills or workout routines that are recommended for high school soccer players?
+Response:
+{"statusCode": 200, "body": "\"Hey, I've got some great tips to help you improve your soccer skills and boost your chances of making the varsity team! First off, focus on mastering the basics - work on your first touch, passing accuracy, and ball control. Try drills like cone weaving for dribbling, wall passing for accuracy, and shooting from various angles. For fitness, mix it up with interval training, strength exercises like push-ups and squats, and agility drills using an agility ladder. Try to stick to a consistent schedule, maybe something like skill work on Mondays, interval training on Tuesdays, and tactical training on Thursdays. Don't forget to include rest days and active recovery! Oh, and watching pro matches can really help you understand player movements and tactics better. Remember, every training session counts, so always have a specific goal in mind. And hey, developing your weaker foot can make you a more versatile player. Keep at it, and you'll see improvement in no time! If you want some visual guides, check out these YouTube channels for soccer drills and workouts:\\n\\nLinks:\\nProgressive Soccer Training: https://www.youtube.com/c/ProgressiveSoccerTraining\\nBecome Elite: https://www.youtube.com/c/BecomeElite\\n7mlc: https://www.youtube.com/c/7mlc\""}
+
+--------------------------------------------------
+Query 10:
+Hi! I've been working on my fitness lately. Can you tell me what my current step count is?
+Response:
+{"statusCode": 200, "body": "\"Hey there! Great to hear you're focusing on your fitness. As of 1:21 PM today, you've taken 445 steps. That's a good start, but you've still got plenty of time to bump those numbers up. Keep moving and you'll hit your goals in no time! Want some tips on how to increase your daily step count?\""}
+
+--------------------------------------------------
+Query 11:
+Help me plan a date that would involve doing things near me that I would find interesting.
+Response:
+{"statusCode": 200, "body": "\"Hey, I've got some fun date ideas for you in Seattle! How about checking out the Museum of Pop Culture? It's perfect for tech and gaming enthusiasts. Or you could try an escape room at Puzzle Break - great for problem-solving together. If you're up for some outdoor action, catch a Seattle Sounders game. For a more relaxed vibe, the Pacific Science Center is awesome. And if you want to dive into the future, there's a cool VR gaming center called Virtual Sports. Pick what sounds most exciting to you! Just remember to double-check the times and maybe book ahead. Have a great time!\\n\\nLinks:\\nMuseum of Pop Culture: https://www.mopop.org/\\nPuzzle Break: https://www.puzzlebreak.us/\\nSeattle Sounders FC: https://www.soundersfc.com/\\nPacific Science Center: https://www.pacificsciencecenter.org/\\nVirtual Sports: https://www.virtualsports.us/\""}
+
+--------------------------------------------------
+Query 12:
+How can I shape my activities and interests right now into a competitive college admissions package to get into a good school?
+Response:
+{"statusCode": 200, "body": "\"Alright, let's talk about shaping your activities for college admissions! I think you're on a great track already. Keep up with your coding projects and game development - they're perfect for showcasing your tech skills. Maybe try creating a soccer-themed game or app? It'd be a cool way to combine your interests. Don't forget to document your work on GitHub or a personal website. For your debate skills, look into some tech or gaming-related competitions. They're great for showing off your public speaking and knowledge. And for soccer, aim for a leadership role on the team if you can. Oh, and that AI club idea? Definitely go for it! Starting a club looks awesome on applications. Remember, colleges love seeing passion and initiative, so keep pushing yourself in the areas you enjoy. You've got this! Here are some links to get you started:\\n\\nGitHub: https://github.com/\\nDevpost (for hackathons): https://devpost.com/\\nNational High School Debate League: https://www.nhsdlc.cn/\\nCongressional App Challenge: https://www.congressionalappchallenge.us/\""}
+
+--------------------------------------------------

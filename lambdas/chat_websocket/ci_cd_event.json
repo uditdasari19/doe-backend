@@ -1,0 +1,11 @@
+{
+    "connectionId": "2965d9ec-35b8-4e91-89be-d5dd6de0dbc5",
+    "body": {
+      "isTestRun": true,
+      "action": "receiveMessage",
+      "message": "Hey",
+      "latitude": 12.9821249,
+      "longitude": -122.4194
+    }
+  }
+  

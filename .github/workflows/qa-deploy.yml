@@ -1,0 +1,179 @@
+name: CI/CD for Lambda Functions
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v2
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_DEFAULT_REGION }}
+
+      - name: Build Lambda functions and layers
+        run: |
+          # Zip Lambda functions
+          cd lambdas/get_all_chats && zip -r ../../get_all_chats.zip . && cd -
+          cd lambdas/handle_upload_documents && zip -r ../../handle_upload_documents.zip . && cd -
+          cd lambdas/create_new_chat && zip -r ../../create_new_chat.zip . && cd -
+          cd lambdas/get_chat_messages && zip -r ../../get_chat_messages.zip . && cd -
+          cd lambdas/update_chat && zip -r ../../update_chat.zip . && cd -
+          cd lambdas/delete_chat && zip -r ../../delete_chat.zip . && cd -
+          cd lambdas/handle_chat_request && zip -r ../../handle_chat_request.zip . && cd -
+          cd lambdas/handle_spotify_authorization && zip -r ../../handle_spotify_authorization.zip . && cd -
+          cd lambdas/authenticate_chat_websocket && zip -r ../../authenticate_chat_websocket.zip . && cd -
+          cd lambdas/handle_notion_authorization && zip -r ../../handle_notion_authorization.zip . && cd -
+          cd lambdas/handle_miro_authorization && zip -r ../../handle_miro_authorization.zip . && cd -
+          cd lambdas/handle_gsuite_authorization && zip -r ../../handle_gsuite_authorization.zip . && cd -
+          cd lambdas/handle_github_authorization && zip -r ../../handle_github_authorization.zip . && cd -
+          cd lambdas/handle_slack_authorization && zip -r ../../handle_slack_authorization.zip . && cd -
+          cd lambdas/handle_gitlab_authorization && zip -r ../../handle_gitlab_authorization.zip . && cd -
+          cd lambdas/submit_interrupt_response && zip -r ../../submit_interrupt_response.zip . && cd -
+
+          # Zip Lambda layers
+          cd layers/utils && zip -r ../../utils_layer.zip . && cd -
+          cd layers/dependencies && zip -r ../../dependencies_layer.zip . && cd -
+          cd layers/additional_dependencies && zip -r ../../additional_dependencies_layer.zip . && cd -
+          cd layers/numpy && zip -r ../../numpy.zip . && cd -
+
+      - name: Upload to S3
+        run: |
+          aws s3 cp get_all_chats.zip s3://doe-backend-code/lambdas/get_all_chats.zip
+          aws s3 cp handle_upload_documents.zip s3://doe-backend-code/lambdas/handle_upload_documents.zip
+          aws s3 cp create_new_chat.zip s3://doe-backend-code/lambdas/create_new_chat.zip
+          aws s3 cp get_chat_messages.zip s3://doe-backend-code/lambdas/get_chat_messages.zip
+          aws s3 cp update_chat.zip s3://doe-backend-code/lambdas/update_chat.zip
+          aws s3 cp delete_chat.zip s3://doe-backend-code/lambdas/delete_chat.zip
+          aws s3 cp handle_chat_request.zip s3://doe-backend-code/lambdas/handle_chat_request.zip
+          aws s3 cp handle_spotify_authorization.zip s3://doe-backend-code/lambdas/handle_spotify_authorization.zip
+          aws s3 cp authenticate_chat_websocket.zip s3://doe-backend-code/lambdas/authenticate_chat_websocket.zip
+          aws s3 cp handle_notion_authorization.zip s3://doe-backend-code/lambdas/handle_notion_authorization.zip
+          aws s3 cp handle_miro_authorization.zip s3://doe-backend-code/lambdas/handle_miro_authorization.zip
+          aws s3 cp handle_gsuite_authorization.zip s3://doe-backend-code/lambdas/handle_gsuite_authorization.zip
+          aws s3 cp handle_github_authorization.zip s3://doe-backend-code/lambdas/handle_github_authorization.zip
+          aws s3 cp handle_slack_authorization.zip s3://doe-backend-code/lambdas/handle_slack_authorization.zip
+          aws s3 cp handle_gitlab_authorization.zip s3://doe-backend-code/lambdas/handle_gitlab_authorization.zip
+          aws s3 cp submit_interrupt_response.zip s3://doe-backend-code/lambdas/submit_interrupt_response.zip
+          aws s3 cp utils_layer.zip s3://doe-backend-code/layers/utils_layer.zip
+          aws s3 cp dependencies_layer.zip s3://doe-backend-code/layers/dependencies_layer.zip
+          aws s3 cp additional_dependencies_layer.zip s3://doe-backend-code/layers/additional_dependencies_layer.zip
+          aws s3 cp numpy.zip s3://doe-backend-code/layers/numpy.zip
+
+      - name: Publish Lambda Layers
+        run: |
+          aws lambda publish-layer-version --layer-name utils --content S3Bucket=doe-backend-code,S3Key=layers/utils_layer.zip --compatible-runtimes python3.12
+          aws lambda publish-layer-version --layer-name dependencies --content S3Bucket=doe-backend-code,S3Key=layers/dependencies_layer.zip --compatible-runtimes python3.12
+          aws lambda publish-layer-version --layer-name additional_dependencies --content S3Bucket=doe-backend-code,S3Key=layers/additional_dependencies_layer.zip --compatible-runtimes python3.12
+          aws lambda publish-layer-version --layer-name numpy --content S3Bucket=doe-backend-code,S3Key=layers/numpy.zip --compatible-runtimes python3.12
+
+      - name: Deploy Lambda Functions
+        run: |
+          # Exporting the latest versions of Lambda layers
+          # Fetch the latest version number for each layer
+          export UTILS_LAYER_VERSION=$(aws lambda list-layer-versions --layer-name utils --query 'LayerVersions[0].Version' --output text | head -n 1)
+          export DEPENDENCIES_LAYER_VERSION=$(aws lambda list-layer-versions --layer-name dependencies --query 'LayerVersions[0].Version' --output text | head -n 1)
+          export ADDITIONAL_DEPENDENCIES_LAYER_VERSION=$(aws lambda list-layer-versions --layer-name additional_dependencies --query 'LayerVersions[0].Version' --output text | head -n 1)
+          export NUMPY_LAYER_VERSION=$(aws lambda list-layer-versions --layer-name numpy --query 'LayerVersions[0].Version' --output text | head -n 1)
+
+          # Check if variables are set
+          if [ -z "$UTILS_LAYER_VERSION" ] || [ -z "$DEPENDENCIES_LAYER_VERSION" ] || [ -z "$ADDITIONAL_DEPENDENCIES_LAYER_VERSION" ] || [ -z "$NUMPY_LAYER_VERSION" ]; then
+              echo "Error: One or more layer versions are not set properly."
+              exit 1
+          fi
+
+          # Update function code
+          aws lambda update-function-code --function-name getAllChats --s3-bucket doe-backend-code --s3-key lambdas/get_all_chats.zip
+          aws lambda update-function-code --function-name handleUploadDocuments --s3-bucket doe-backend-code --s3-key lambdas/handle_upload_documents.zip
+          aws lambda update-function-code --function-name createNewChat --s3-bucket doe-backend-code --s3-key lambdas/create_new_chat.zip
+          aws lambda update-function-code --function-name getChatMessages --s3-bucket doe-backend-code --s3-key lambdas/get_chat_messages.zip
+          aws lambda update-function-code --function-name updateChat --s3-bucket doe-backend-code --s3-key lambdas/update_chat.zip
+          aws lambda update-function-code --function-name deleteChat --s3-bucket doe-backend-code --s3-key lambdas/delete_chat.zip
+          aws lambda update-function-code --function-name handleChatRequest --s3-bucket doe-backend-code --s3-key lambdas/handle_chat_request.zip
+          aws lambda update-function-code --function-name handleSpotifyAuthorization --s3-bucket doe-backend-code --s3-key lambdas/handle_spotify_authorization.zip
+          aws lambda update-function-code --function-name authenticateChatWebsocket --s3-bucket doe-backend-code --s3-key lambdas/authenticate_chat_websocket.zip
+          aws lambda update-function-code --function-name handleNotionAuthorization --s3-bucket doe-backend-code --s3-key lambdas/handle_notion_authorization.zip
+          aws lambda update-function-code --function-name handleMiroAuthorization --s3-bucket doe-backend-code --s3-key lambdas/handle_miro_authorization.zip
+          aws lambda update-function-code --function-name handleGsuiteAuthorization --s3-bucket doe-backend-code --s3-key lambdas/handle_gsuite_authorization.zip
+          aws lambda update-function-code --function-name handleGithubAuthorization --s3-bucket doe-backend-code --s3-key lambdas/handle_github_authorization.zip
+          aws lambda update-function-code --function-name handleSlackAuthorization --s3-bucket doe-backend-code --s3-key lambdas/handle_slack_authorization.zip
+          aws lambda update-function-code --function-name handleGitlabAuthorization --s3-bucket doe-backend-code --s3-key lambdas/handle_gitlab_authorization.zip
+          aws lambda update-function-code --function-name submitInterruptResponse --s3-bucket doe-backend-code --s3-key lambdas/submit_interrupt_response.zip
+
+          echo "UTILS_LAYER_ARN: arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION}"
+          echo "DEPENDENCIES_LAYER_ARN: arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:dependencies:${DEPENDENCIES_LAYER_VERSION}"
+          echo "ADDITIONAL_DEPENDENCIES_LAYER_ARN: arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:additional_dependencies:${ADDITIONAL_DEPENDENCIES_LAYER_VERSION}"
+          echo "NUMPY_LAYER_ARN: arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:numpy:${NUMPY_LAYER_VERSION}"
+
+          # Sleep to give AWS time to process updates
+          sleep 15
+
+          # Update function configuration with layers
+          aws lambda update-function-configuration --function-name getAllChats --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name handleUploadDocuments --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION} \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:dependencies:${DEPENDENCIES_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name createNewChat --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name getChatMessages --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name updateChat --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name deleteChat --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION} 
+
+          aws lambda update-function-configuration --function-name handleChatRequest --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION} \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:dependencies:${DEPENDENCIES_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name handleSpotifyAuthorization --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION} \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:dependencies:${DEPENDENCIES_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name authenticateChatWebsocket --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION} \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:dependencies:${DEPENDENCIES_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name handleNotionAuthorization --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION} \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:dependencies:${DEPENDENCIES_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name handleMiroAuthorization --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION} \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:dependencies:${DEPENDENCIES_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name handleGsuiteAuthorization --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION} \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:dependencies:${DEPENDENCIES_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name handleGithubAuthorization --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION} \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:dependencies:${DEPENDENCIES_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name handleSlackAuthorization --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION} \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:dependencies:${DEPENDENCIES_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name handleGitlabAuthorization --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION} \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:dependencies:${DEPENDENCIES_LAYER_VERSION}
+
+          aws lambda update-function-configuration --function-name submitInterruptResponse --layers \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:utils:${UTILS_LAYER_VERSION} \
+            arn:aws:lambda:${{ secrets.AWS_DEFAULT_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:layer:dependencies:${DEPENDENCIES_LAYER_VERSION}

@@ -1,0 +1,21 @@
+- Development notes and tags that should trigger rendering are contained in the other txt files. Below are some general notes on implementation:
+	- The transitions should be professional, simple, clean, and go with the overall style; leaving that up to the discretion of engineers/designers
+	- The sizing in the mockups is not exact/not responsive, the site here should be so that everything is easily visible
+	- We DO NOT want accounts, but since this is meant to be a private beta, we want to have a "verification page" where the user enters in their first and last name and work email. They should then do an email confirmation (can be auto-sent through my okezue@chip.inc), and then the site says awaiting confirmation. I receive that information at okezue@chip.inc (different from the auto-email confirmation), and when I accept or deny, they are either granted access to the site and that landing page with "welcome to Doe" and the input bar shows up, or they are told that they are not approved to access the site. The information they put in should be cached into the site or saved to the IP address such that if they open the site on their device (and didn't clear their history/cache/change IP addresses) and they have already done the verification once, they don't have to do it again
+	- We can cache as many messages/input-outputs as possible/save them to the user's IP address, but the user should be warned before they refresh or leave the page that they may lose all of their messages if they do not stay on the page. This can be a warning when the user tries to click refresh or x out of the page
+	- The 50 message limit and 24 hour reset time should not be able to be circumvented under any circumstances
+	- To update the sustainability counter, we will use the logic that every 2 characters (including spaces) inputted into or outputted by our model = 1 token which corresponds to the added sustainability points given in the annotations
+		- The values should scale up so we don't need to use as many digits (e.g., going from centigrams to milligrams to keep the digital count low (don't want to have something like 40,000 centigrams when it can just go to 400 grams. 4 digits max)
+			- Per token, the counter increases by:
+				- 1.34 tree grams
+				- 2 milliliters of water
+				- 1.728 centigrams of CO2
+				- 173 millijoules of energy
+				- 200 picometers^2 of land
+	- distill.pub for interactive visualizations
+	- getseam.ai for chatbot integrations/steps
+	- chatgpt.com for general chatbot interaction format
+	- SF symbols for all symbols/icons used in our mockup besides a few custom ones
+	- Söhne for font (varying degrees of boldness)
+	- SF Mono for code formatted text - should be automatic with code/markdown/color-formatted code lib
+	- CMU Serif for math text - should be automatic with math lib

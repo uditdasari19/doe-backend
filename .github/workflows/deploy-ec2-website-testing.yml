@@ -1,0 +1,41 @@
+name: Deploy EC2 Test Runner
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  SERVER_USERNAME: "ubuntu"
+  SERVER_HOST: "54.196.230.59"
+  SERVER_SSH_KEY: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
+  DESTINATION_PATH: /home/ubuntu/ec2_test_runner.zip
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Zip the ec2_test_runner directory
+      run: |
+        cd lambdas/chat_websocket/tools/testing
+        zip -r ec2_test_runner.zip ec2_test_runner
+    - name: Copy zip to EC2
+      run: |
+        echo "$SERVER_SSH_KEY" > ssh_key.pem
+        chmod 400 ssh_key.pem
+        scp -i ssh_key.pem -o StrictHostKeyChecking=no lambdas/chat_websocket/tools/testing/ec2_test_runner.zip $SERVER_USERNAME@$SERVER_HOST:$DESTINATION_PATH
+    - name: Deploy Application
+      run: |
+        ssh -i ssh_key.pem -o StrictHostKeyChecking=no $SERVER_USERNAME@$SERVER_HOST << 'EOF'
+        cd /home/ubuntu
+        unzip -o ec2_test_runner.zip -d .
+        cd ec2_test_runner
+        source venv/bin/activate
+        cd app
+        tmux new-session -d -s server 'python3 main.py'
+        echo "Workflow completed"
+        EOF

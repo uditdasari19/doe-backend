@@ -1,0 +1,72 @@
+Starting new test case
+Calling Google search: What were the main causes of World War 1
+Links found in Google search results: ['https://online.norwich.edu/online/about/resource-library/six-causes-world-war-i', 'https://www.history.com/topics/world-war-i/world-war-i-history']
+Calling Google search: immediate and underlying causes World War I historical analysis
+Links found in Google search results: ['https://online.norwich.edu/online/about/resource-library/six-causes-world-war-i', 'https://www.history.com/topics/world-war-i/world-war-i-history']
+Fetching content from https://online.norwich.edu/online/about/resource-library/six-causes-world-war-i using ZenRows...
+Links found in zenrows response:
+https://www.norwich.edu/news
+https://www.norwich.edu/events
+https://www.norwich.edu/topic/all-blog-posts
+https://www.norwich.edu/norwich-record
+https://online.norwich.edu/online/programs-courses/programs/master-arts-history
+https://online.norwich.edu/online/programs
+https://www.history.com/topics/world-war-i/outbreak-of-world-war-i
+https://alphahistory.com/worldwar1/imperialism/
+Fetching content from https://www.history.com/topics/world-war-i/world-war-i-history using ZenRows...
+Links found in zenrows response:
+https://www.history.com/shows
+https://www.history.com/this-day-in-history
+https://www.history.com/schedule
+https://www.history.com/topics
+https://www.history.com/news
+https://www.facebook.com/History
+https://twitter.com/history
+https://www.youtube.com/subscription_center?add_user=historychannel
+http://instagram.com/history
+https://www.tiktok.com/@history
+https://www.history.com/topics/ottoman-empire
+https://www.history.com/this-day-in-history/the-first-balkan-war-ends
+https://www.history.com/this-day-in-history/archduke-franz-ferdinand-assassinated
+https://www.history.com/news/was-germany-doomed-in-world-war-i-by-the-schlieffen-plan
+https://www.history.com/topics/world-war-i/kaiser-wilhelm-ii
+https://www.history.com/topics/world-war-i/first-battle-of-marne
+https://www.history.com/topics/world-war-i/battle-of-verdun
+https://www.history.com/topics/world-war-i/battle-of-the-somme
+https://www.history.com/topics/russian-revolution
+https://www.history.com/topics/vladimir-lenin
+https://www.history.com/topics/world-war-i/lusitania
+https://www.history.com/topics/world-war-i/battle-of-gallipoli
+https://www.history.com/topics/world-war-i/eleven-battles-of-isonzo
+https://www.history.com/topics/world-war-i/treaty-of-versailles
+https://www.history.com/topics/world-war-ii/world-war-ii-history
+Fetching content from https://alphahistory.com/worldwar1/imperialism/ using ZenRows...
+Links found in zenrows response:
+https://alphahistory.com/worldwar1/
+https://alphahistory.com/worldwar1/world-war-i-topics/
+https://alphahistory.com/worldwar1/world-war-i-documents/
+https://alphahistory.com/worldwar1/world-war-i-timeline/
+https://alphahistory.com/worldwar1/world-war-i-glossary-a-d/
+https://alphahistory.com/worldwar1/world-war-i-glossary-e-o/
+https://alphahistory.com/worldwar1/world-war-i-glossary-p-z/
+https://alphahistory.com/worldwar1/world-war-i-royals/
+https://alphahistory.com/worldwar1/world-war-i-political-leaders/
+https://alphahistory.com/worldwar1/world-war-i-military-leaders/
+https://alphahistory.com/worldwar1/world-war-i-anti-war-figures/
+https://alphahistory.com/worldwar1/world-war-i-activities/
+https://alphahistory.com/americanrevolution/
+https://alphahistory.com/frenchrevolution/
+https://alphahistory.com/russianrevolution/
+https://alphahistory.com/weimarrepublic/
+https://alphahistory.com/nazigermany/
+https://alphahistory.com/holocaust/
+https://alphahistory.com/coldwar/
+https://alphahistory.com/chineserevolution/
+https://alphahistory.com/vietnamwar/
+https://alphahistory.com/northernireland/
+https://alphahistory.com/pastpeculiar/
+https://alphahistory.com/about-alpha-history/
+https://alphahistory.com/contact-alpha-history/
+https://alphahistory.com/support-alpha-history/
+https://alphahistory.com/terms-of-use/
+https://alphahistory.com/faq/

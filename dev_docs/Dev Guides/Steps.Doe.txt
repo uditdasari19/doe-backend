@@ -1,0 +1,156 @@
+STEPS WIDGET TAG DOCUMENTATION
+
+1. **Sources**:
+   - **Purpose**: Lists the sources of information used for the task, such as external tools (Notion, Google, Spotify, etc.) or internal knowledge models (World Knowledge).
+   - **Tag Structure**:
+   <sources>
+      <source type="notion">Notion</source>
+      <source type="gdocs">Google Docs</source>
+      <source type="gmail">Gmail</source>
+      <source type="gcal">Google Calendar</source>
+      <source type="online">Web Search</source>
+      <source type="wk">World Knowledge</source> <!-- Always included -->
+      <source type="miro">Miro</source>
+      <source type="spotify">Spotify</source>
+      <source type="phone">Dispatched Conversation</source>
+   </sources>
+   - **Look**: Displays a list of the sources used, where each source is listed by its name (Notion, Google Docs, Web Search, etc.).
+
+2. **Agentic Behavior**:
+   - **Purpose**: Lists the agent behaviors or systems engaged during the task. Multiple behaviors can be active simultaneously.
+   - **Tag Structure**:
+   <agentic-behavior>
+      <behavior type="bcm">Bilateral Cortex Model</behavior> <!-- Always included -->
+      <behavior type="google">Google Suite Knowledge Base</behavior>
+      <behavior type="notion-ed">Notion Editor</behavior>
+      <behavior type="deep-web">Deep Web Search</behavior>
+      <behavior type="web">Web Search</behavior>
+      <behavior type="miro-ed">Miro Editor</behavior>
+      <behavior type="spotify-ed">Spotify Editor</behavior>
+      <behavior type="phone">Dispatched Conversation</behavior>
+   </agentic-behavior>
+   - **Look**: Displays the agentic behaviors used, where each behavior is listed by its name.
+
+3. **Reasoning Workflow**:
+   - **Purpose**: Describes the reasoning workflow involved in completing the task, including agentic behaviors in sequential order. Some behaviors may include descriptions or nested processes (like **Graph Memory Recursion**).
+   - **Tag Structure**:
+   <reasoning-workflow>
+      <step>
+         <behavior type="bcm">Bilateral Cortex Model</behavior>
+         <nested-reasoning>
+            <gmr>
+               Graph Memory Recursion
+               <description>Searching memory for x information.</description>
+            </gmr>
+         </nested-reasoning>
+      </step>
+      <step>
+         <behavior type="google">
+            Google Suite Knowledge Base
+            <description>Accessing Google Docs and Calendar for coordination.</description>
+         </behavior>
+      </step>
+      <step>
+         <behavior type="notion-ed">
+            Notion Editor
+            <description>Editing and managing project details within Notion.</description>
+         </behavior>
+      </step>
+      <step>
+         <behavior type="deep-web">
+            Deep Web Search
+            <description>Accessing deep web resources for additional insights.</description>
+            <links>
+               <link>https://deepwebresource1.com</link>
+               <link>https://deepwebresource2.com</link>
+            </links>
+         </behavior>
+      </step>
+      <step>
+         <behavior type="web">
+            Web Search
+            <description>Performing general web searches for supplementary information.</description>
+            <links>
+               <link>https://webresource1.com</link>
+               <link>https://webresource2.com</link>
+            </links>
+         </behavior>
+      </step>
+      <step>
+         <behavior type="miro-ed">
+            Miro Editor
+            <description>Collaborating on a shared Miro board for brainstorming.</description>
+         </behavior>
+      </step>
+      <step>
+         <behavior type="spotify-ed">
+            Spotify Editor
+            <description>Managing and curating playlists during the workflow.</description>
+         </behavior>
+      </step>
+      <step>
+         <behavior type="phone">
+            Dispatched Conversation
+            <description>Managing phone calls for information gathering or communication.</description>
+         </behavior>
+      </step>
+   </reasoning-workflow>
+   - **Look**: Displays the reasoning process step-by-step, with short descriptions for each behavior where necessary. Nested elements like **Graph Memory Recursion** and accessed links are listed under their parent behavior.
+
+### Additional Details ###
+1. **Sources**:
+The `<sources>` tag contains multiple `<source>` entries, each representing a different source of information. Each `<source>` has a `type` attribute that specifies where the source originates. Here are the available options:
+- **notion**: Notion
+- **gdocs**: Google Docs
+- **gmail**: Gmail
+- **gcal**: Google Calendar
+- **online**: Web Search (online)
+- **wk**: World Knowledge (internal model knowledge, always included)
+- **miro**: Miro
+- **spotify**: Spotify
+- **phone**: Dispatched Conversation
+
+2. **Agentic Behavior**:
+The `<agentic-behavior>` tag contains multiple `<behavior>` entries representing the behaviors or systems used. Each behavior has a `type` attribute for categorization. These are the options for `type`:
+- **bcm**: Bilateral Cortex Model (always included)
+- **google**: Google Suite Knowledge Base
+- **notion-ed**: Notion Editor
+- **deep-web**: Deep Web Search
+- **web**: Web Search
+- **miro-ed**: Miro Editor
+- **spotify-ed**: Spotify Editor
+- **phone**: Dispatched Conversation
+
+3. **Reasoning Workflow**:
+The `<reasoning-workflow>` tag lists a series of steps, each `<step>` containing a `<behavior>` with an optional `<description>`. Some behaviors may include nested reasoning processes like **Graph Memory Recursion**. 
+
+The available options for `behavior` in the reasoning workflow are:
+- **bcm**: Bilateral Cortex Model
+   - **Nested Option**: `<gmr>`: Graph Memory Recursion Process (can be nested inside Bilateral Cortex Model)
+- **google**: Google Suite Knowledge Base
+   - **Description**: "Accessing Google Docs and Calendar for coordination."
+- **notion-ed**: Notion Editor
+   - **Description**: "Editing and managing project details within Notion."
+- **deep-web**: Deep Web Search
+   - **Description**: "Accessing deep web resources for additional insights."
+   - **Nested Option**: `<links>`: Contains a list of links accessed during the deep web search.
+      - Example:
+      <links>
+            <link>https://deepwebresource1.com</link>
+            <link>https://deepwebresource2.com</link>
+      </links>
+- **web**: Web Search
+   - **Description**: "Performing general web searches for supplementary information."
+   - **Nested Option**: `<links>`: Contains a list of links accessed during the web search.
+      - Example:
+      <links>
+            <link>https://webresource1.com</link>
+            <link>https://webresource2.com</link>
+      </links>
+- **miro-ed**: Miro Editor
+   - **Description**: "Collaborating on a shared Miro board for brainstorming."
+- **spotify-ed**: Spotify Editor
+   - **Description**: "Managing and curating playlists during the workflow."
+- **phone**: Dispatched Conversation
+   - **Description**: "Managing phone calls for information gathering or communication."
+   

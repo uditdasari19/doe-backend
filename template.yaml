@@ -1,0 +1,279 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: "AWS::Serverless-2016-10-31"
+
+Resources:
+  GetAllChatsFunction:
+    Type: "AWS::Serverless::Function"
+    Properties:
+      FunctionName: getAllChats
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      CodeUri: ./lambdas/get_all_chats/
+      MemorySize: 128
+      Timeout: 3
+      EphemeralStorage:
+        Size: 512
+      Tracing: PassThrough
+      PackageType: Zip
+      Architectures:
+        - x86_64
+      SnapStart:
+        ApplyOn: None
+      Layers:
+        - !Ref UtilsLayer
+
+  CreateNewChatFunction:
+    Type: "AWS::Serverless::Function"
+    Properties:
+      FunctionName: createNewChat
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      CodeUri: ./lambdas/create_new_chat/
+      MemorySize: 128
+      Timeout: 3
+      EphemeralStorage:
+        Size: 512
+      Tracing: PassThrough
+      PackageType: Zip
+      Architectures:
+        - x86_64
+      SnapStart:
+        ApplyOn: None
+      Layers:
+        - !Ref UtilsLayer
+
+  GetChatMessagesFunction:
+    Type: "AWS::Serverless::Function"
+    Properties:
+      FunctionName: getChatMessages
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      CodeUri: ./lambdas/get_chat_messages/
+      MemorySize: 128
+      Timeout: 10
+      EphemeralStorage:
+        Size: 512
+      Tracing: PassThrough
+      PackageType: Zip
+      Architectures:
+        - x86_64
+      SnapStart:
+        ApplyOn: None
+      Layers:
+        - !Ref UtilsLayer
+
+  UpdateChatFunction:
+    Type: "AWS::Serverless::Function"
+    Properties:
+      FunctionName: updateChat
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      CodeUri: ./lambdas/update_chat/
+      MemorySize: 128
+      Timeout: 3
+      EphemeralStorage:
+        Size: 512
+      Tracing: PassThrough
+      PackageType: Zip
+      Architectures:
+        - x86_64
+      SnapStart:
+        ApplyOn: None
+      Layers:
+        - !Ref UtilsLayer
+
+  DeleteChatFunction:
+    Type: "AWS::Serverless::Function"
+    Properties:
+      FunctionName: deleteChat
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      CodeUri: ./lambdas/delete_chat/
+      MemorySize: 128
+      Timeout: 3
+      EphemeralStorage:
+        Size: 512
+      Tracing: PassThrough
+      PackageType: Zip
+      Architectures:
+        - x86_64
+      SnapStart:
+        ApplyOn: None
+      Layers:
+        - !Ref UtilsLayer
+
+  AuthenticateChatWebsocketFunction:
+    Type: "AWS::Serverless::Function"
+    Properties:
+      FunctionName: authenticateChatWebsocket
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      CodeUri: ./lambdas/authenticate_chat_websocket/
+      MemorySize: 128
+      Timeout: 30
+      EphemeralStorage:
+        Size: 512
+      Tracing: PassThrough
+      PackageType: Zip
+      Architectures:
+        - x86_64
+      SnapStart:
+        ApplyOn: None
+      Layers:
+        - !Ref UtilsLayer
+        - !Ref DependenciesLayer
+      Environment:
+        Variables:
+          TAVILY_API_KEY: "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"
+          ZEP_CLOUD_KEY: "z_1dWlkIjoiYzk4Yjk4YzUtYjcyNy00NzI5LWE1YWItYmE5ODc0ZGYxMDA1In0.PxybhHjLp0B-kzVGdsJzGzFWU4UkIQO1BUcLkbPVmHKnha5wqF3kbSG09Pgqt_NnXzPD-LIX2hJp_jpDbwtU4Q"
+          ANTHROPIC_API_KEY: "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"
+          OPENAI_API_KEY: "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"
+
+  HandleChatRequestFunction:
+    Type: "AWS::Serverless::Function"
+    Properties:
+      FunctionName: handleChatRequest
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      CodeUri: ./lambdas/handle_chat_request/
+      MemorySize: 128
+      Timeout: 30
+      EphemeralStorage:
+        Size: 512
+      Tracing: PassThrough
+      PackageType: Zip
+      Architectures:
+        - x86_64
+      SnapStart:
+        ApplyOn: None
+      Layers:
+        - !Ref UtilsLayer
+        - !Ref DependenciesLayer
+      Environment:
+        Variables:
+          TAVILY_API_KEY: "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"
+          ZEP_CLOUD_KEY: "z_1dWlkIjoiYzk4Yjk4YzUtYjcyNy00NzI5LWE1YWItYmE5ODc0ZGYxMDA1In0.PxybhHjLp0B-kzVGdsJzGzFWU4UkIQO1BUcLkbPVmHKnha5wqF3kbSG09Pgqt_NnXzPD-LIX2hJp_jpDbwtU4Q"
+          ANTHROPIC_API_KEY: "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"
+          OPENAI_API_KEY: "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"
+
+  HandleSpotifyAuthorizationFunction:
+    Type: "AWS::Serverless::Function"
+    Properties:
+      FunctionName: handleSpotifyAuthorization
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      CodeUri: ./lambdas/handle_spotify_authorization/
+      MemorySize: 128
+      Timeout: 30
+      EphemeralStorage:
+        Size: 512
+      Tracing: PassThrough
+      PackageType: Zip
+      Architectures:
+        - x86_64
+      SnapStart:
+        ApplyOn: None
+      Layers:
+        - !Ref UtilsLayer
+        - !Ref DependenciesLayer
+      Environment:
+        Variables:
+          TAVILY_API_KEY: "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"
+          ZEP_CLOUD_KEY: "z_1dWlkIjoiYzk4Yjk4YzUtYjcyNy00NzI5LWE1YWItYmE5ODc0ZGYxMDA1In0.PxybhHjLp0B-kzVGdsJzGzFWU4UkIQO1BUcLkbPVmHKnha5wqF3kbSG09Pgqt_NnXzPD-LIX2hJp_jpDbwtU4Q"
+          ANTHROPIC_API_KEY: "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"
+          OPENAI_API_KEY: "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"
+
+  UploadDocumentsFunction:
+    Type: "AWS::Serverless::Function"
+    Properties:
+      FunctionName: uploadDocuments
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      CodeUri: ./lambdas/upload_documents/
+      MemorySize: 128
+      Timeout: 30
+      EphemeralStorage:
+        Size: 512
+      Tracing: PassThrough
+      PackageType: Zip
+      Architectures:
+        - x86_64
+      SnapStart:
+        ApplyOn: None
+      Layers:
+        - !Ref UtilsLayer
+        - !Ref DependenciesLayer
+      Environment:
+        Variables:
+          TAVILY_API_KEY: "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"
+          ZEP_CLOUD_KEY: "z_1dWlkIjoiYzk4Yjk4YzUtYjcyNy00NzI5LWE1YWItYmE5ODc0ZGYxMDA1In0.PxybhHjLp0B-kzVGdsJzGzFWU4UkIQO1BUcLkbPVmHKnha5wqF3kbSG09Pgqt_NnXzPD-LIX2hJp_jpDbwtU4Q"
+          ANTHROPIC_API_KEY: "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"
+          OPENAI_API_KEY: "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"
+
+  HandleUploadDocumentsFunction:
+    Type: "AWS::Serverless::Function"
+    Properties:
+      FunctionName: handleUploadDocuments
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      CodeUri: ./lambdas/handle_upload_documents/
+      MemorySize: 128
+      Timeout: 30
+      EphemeralStorage:
+        Size: 512
+      Tracing: PassThrough
+      PackageType: Zip
+      Architectures:
+        - x86_64
+      SnapStart:
+        ApplyOn: None
+      Layers:
+        - !Ref UtilsLayer
+        - !Ref DependenciesLayer
+      Environment:
+        Variables:
+          TAVILY_API_KEY: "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"
+          ZEP_CLOUD_KEY: "z_1dWlkIjoiYzk4Yjk4YzUtYjcyNy00NzI5LWE1YWItYmE5ODc0ZGYxMDA1In0.PxybhHjLp0B-kzVGdsJzGzFWU4UkIQO1BUcLkbPVmHKnha5wqF3kbSG09Pgqt_NnXzPD-LIX2hJp_jpDbwtU4Q"
+          ANTHROPIC_API_KEY: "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"
+          OPENAI_API_KEY: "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"
+
+  UtilsLayer:
+    Type: "AWS::Serverless::LayerVersion"
+    Properties:
+      LayerName: utils
+      Description: "Layer containing helper functions related to auth/dynamodb that can be shared across lambdas"
+      ContentUri: ./layers/utils/
+      CompatibleRuntimes:
+        - python3.12
+
+  DependenciesLayer:
+    Type: "AWS::Serverless::LayerVersion"
+    Properties:
+      LayerName: dependencies
+      Description: "Layer containing dependencies across lambda"
+      ContentUri: ./layers/dependencies/
+      CompatibleRuntimes:
+        - python3.12
+
+  AdditionalDependenciesLayer:
+    Type: "AWS::Serverless::LayerVersion"
+    Properties:
+      LayerName: additional_dependencies
+      Description: "Layer containing additional dependencies across lambda"
+      ContentUri: ./layers/additional_dependencies/
+      CompatibleRuntimes:
+        - python3.12
+
+  NumpyLayer:
+    Type: "AWS::Serverless::LayerVersion"
+    Properties:
+      LayerName: numpy
+      Description: "Layer containing numpy"
+      ContentUri: ./layers/numpy/
+      CompatibleRuntimes:
+        - python3.12
+
+Outputs:
+  GetAllChatsFunctionOutput:
+    Description: "ARN of the getAllChats Lambda Function"
+    Value: !GetAtt GetAllChatsFunction.Arn

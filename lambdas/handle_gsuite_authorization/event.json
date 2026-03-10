@@ -1,0 +1,10 @@
+{
+  "version": "2.0",
+  "routeKey": "$default",
+  "rawPath": "/favicon.ico",
+  "rawQueryString": "",
+  "headers": {
+      "sec-fetch-mode": "no-cors",
+      "referer": "https://iqydg7wwbkbnxydfr6jop2z5i40wttja.lambda-url.us-east-1.on.aws/?code=AQDaah7lP6PQwk5y-azEIH44Lg1rz45y7xTLqzEk4Z6DGqptu9PMJTEpI88nq9MDarAP86I4ct1Hgnhx-Sz9D35ttAEiOoHwlrXRA_CmyozPehjKAE9FcrJ055BAlGPndKgUsvGiGJl0ilH7boJlKY61yD7ulCzJ8h5ajnWmJlyTK-vu0aXNJ0fZp6lkYZNpcxpbK5i9M7kwhTfJAEEzf-A-XmCyqeYKGRBEFkxfyk6ztIsFSWei1qfdMZmKGr8-yViFJ-IdWjw6455HGfhr1aMPm4JD6fDhbIKdlmww7O1y9DVaPnC3tZxtbj_X_qjtrSuGMGBF8yc0jseOVdzVLnIjE-MihYqG53BlKbT00I1UM01TtU4A3Ufg78ZqSQPv5xMBWWrdNfCemhsD1LmXnRFEJnCAYtxzPr2DL5o1NsGFvIfWWdHzHSaLGi5X_rj24ic5pKEUxdcL5Ur5xe7hhZIeUqM75S9I0MoYnfQNm2cp9FRRyGwpc6A5XC3dUSBjJI_Bi7YXp4dv5TvpKupdOm_0qZBQv3bkn942V1jGq7SHTziq4iiED7axpz0f687zNzCpp6v4ik62Lh3qPHMjk4-_imgervdx6qMwdzz4YcEdIEyZJmW9VKu4_oqaA0-qnaGkGbJuv9T3pgart6ztGYufKmRwsXp7d55ncyA9ferRmPXmR7cS9-Cxj4imkJl2Pixw-Iy4MOgw2pWAT_4ATeMgLCM_vJB2m17tbM4G9OkIY1Y4V4aimgm4Jvbj-oF_E5Og9o7_YHdlxLM&state=jordan"
+  }
+}

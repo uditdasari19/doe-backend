@@ -1,0 +1,10 @@
+{
+  "connectionId": "2965d9ec-35b8-4e91-89be-d5dd6de0dbc5",
+  "body": {
+    "isTestRun": true,
+    "action": "receiveMessage",
+    "message": "can you watch, summarize, and give insights on the video on this page: https://www.goldmansachs.com/insights/goldman-sachs-talks/dawn-fitzpatrick-2024",
+    "latitude": 12.9821249,
+    "longitude": -122.4194
+  }
+}

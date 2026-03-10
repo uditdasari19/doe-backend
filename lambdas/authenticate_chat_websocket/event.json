@@ -1,0 +1,16 @@
+{
+    "requestContext": {
+      "connectionId": "somerandomconnectionidforyou",
+      "routeKey": "$connect",
+      "eventType": "CONNECT"
+    },
+    "headers": {
+      
+    },
+    "queryStringParameters": {
+      "user_id": "jordan",
+      "session_id": "jordansession",
+      "chat_id": "7a69acba-71d6-457c-924a-4221d8ff6121"
+    }
+  }
+  

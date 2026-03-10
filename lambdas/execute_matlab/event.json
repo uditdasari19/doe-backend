@@ -1,0 +1,3 @@
+{
+  "code": "n = 5; factorial = prod(1:n); disp(['The factorial of ', num2str(n), ' is: ', num2str(factorial)]);"
+}

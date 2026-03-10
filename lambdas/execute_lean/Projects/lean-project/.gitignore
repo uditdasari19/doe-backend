@@ -1,0 +1,6 @@
+/build
+/lake-packages/*
+*.
+
+# Ignore .env files
+**/*.env
